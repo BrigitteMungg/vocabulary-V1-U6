@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vokabeltrainer · voices 1 · Unit 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1410;--bg-grad-1:#241a12;--bg-grad-2:#15100c;
+  --paper:#fdf6ec;--ink:#2b2018;--ink-soft:#6b5a48;
+  --accent:#e07a3f;--accent-deep:#c25a25;--accent-soft:#f4d9c2;
+  --beige:#f0e2cf;--green:#3f8a5c;--green-soft:#d9ecdf;
+  --red:#c0492f;--red-soft:#f6dcd4;--gold:#d9a441;--line:#e3d3bd;
+  --shadow:0 18px 50px -18px rgba(60,30,10,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;min-height:100vh;color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(224,122,63,.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(217,164,65,.14), transparent 55%),
+    linear-gradient(160deg, var(--bg-grad-1), var(--bg) 55%, var(--bg-grad-2));
+  display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:100%;max-width:620px;position:relative;z-index:1}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;padding:0 6px;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,122,63,.25);align-self:center}
+.brand h1{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;color:var(--paper);letter-spacing:-.01em;line-height:1}
+.brand small{font-family:'Outfit';font-weight:400;color:var(--accent-soft);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-top:4px}
+.card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:26px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.progress{height:7px;background:var(--beige);position:relative}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .45s cubic-bezier(.4,0,.2,1)}
+.statusbar{display:flex;align-items:center;justify-content:space-between;padding:18px 26px 4px;font-size:.86rem;color:var(--ink-soft)}
+.counter{font-weight:600;color:var(--ink)}
+.counter b{color:var(--accent-deep)}
+.setbadge{background:var(--accent-soft);color:var(--accent-deep);font-weight:600;padding:5px 12px;border-radius:999px;font-size:.78rem;letter-spacing:.02em}
+.stage{padding:30px 30px 8px;text-align:center;min-height:228px;display:flex;flex-direction:column;justify-content:center}
+.prompt-label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.prompt{font-family:'Fraunces',serif;font-weight:600;font-size:2.1rem;line-height:1.12;color:var(--ink);word-break:break-word}
+.pos-tag{display:inline-block;margin-top:10px;font-size:.74rem;color:var(--ink-soft);background:var(--beige);padding:3px 11px;border-radius:999px;font-style:italic}
+.answer-zone{padding:6px 30px 26px}
+.answer-row{display:flex;gap:10px}
+input[type=text]{flex:1;font-family:'Fraunces',serif;font-size:1.3rem;padding:15px 18px;border:2px solid var(--line);border-radius:15px;background:#fffaf2;color:var(--ink);outline:none;transition:.2s;width:100%}
+input[type=text]::placeholder{color:#c9b9a3;font-style:italic;font-size:1rem}
+input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(224,122,63,.16)}
+input.ok{border-color:var(--green);background:var(--green-soft)}
+input.no{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+button{font-family:'Outfit';font-weight:600;cursor:pointer;border:none;border-radius:14px;transition:.18s;font-size:1rem}
+.btn-check{padding:0 26px;background:var(--accent);color:#fff;box-shadow:0 8px 18px -6px rgba(224,122,63,.6)}
+.btn-check:hover{background:var(--accent-deep);transform:translateY(-1px)}
+.btn-check:active{transform:translateY(1px)}
+.feedback{min-height:30px;margin-top:14px;font-weight:500;font-size:.98rem;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(6px);transition:.25s;flex-wrap:wrap}
+.feedback.show{opacity:1;transform:none}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.feedback .sol{font-family:'Fraunces',serif;font-weight:600}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 26px 24px;border-top:1px solid var(--line)}
+.nav-btn{background:var(--beige);color:var(--ink);padding:11px 20px;display:inline-flex;align-items:center;gap:7px}
+.nav-btn:hover:not(:disabled){background:var(--accent-soft)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.dots{display:flex;gap:6px;flex-wrap:wrap;max-width:280px;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.2s;font-style:normal}
+.dots i.cur{background:var(--accent);transform:scale(1.35)}
+.dots i.right{background:var(--green)}
+.dots i.wrong{background:var(--red)}
+.result{position:absolute;inset:0;background:var(--paper);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 32px;gap:6px;opacity:0;visibility:hidden;transform:scale(.96);transition:.35s;z-index:5}
+.result.show{opacity:1;visibility:visible;transform:none}
+.result .ring{position:relative;width:170px;height:170px;margin:6px 0 8px}
+.result .ring svg{transform:rotate(-90deg)}
+.result .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.result .ring .pct b{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;line-height:1;color:var(--ink)}
+.result .ring .pct span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.result h2{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:900;margin-top:4px}
+.result h2.pass{color:var(--green)}
+.result h2.fail{color:var(--accent-deep)}
+.result p{color:var(--ink-soft);max-width:380px;line-height:1.5;font-size:1rem}
+.result .score-line{font-weight:600;color:var(--ink);margin-top:2px}
+.result .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.btn-again{background:var(--accent);color:#fff;padding:13px 24px}
+.btn-again:hover{background:var(--accent-deep)}
+.btn-ghost{background:var(--beige);color:var(--ink);padding:13px 24px}
+.btn-ghost:hover{background:var(--accent-soft)}
+.footnote{text-align:center;color:rgba(253,246,236,.5);font-size:.74rem;margin-top:16px;letter-spacing:.03em;line-height:1.6}
+@media(max-width:480px){
+  .prompt{font-size:1.7rem}
+  .stage{padding:24px 22px 6px;min-height:200px}
+  .answer-zone{padding:6px 22px 22px}
+  .nav{padding:14px 18px 20px}
+  .dots{max-width:150px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="brand">
+      <span class="dot"></span>
+      <div><h1>Vokabeltrainer</h1><small>voices&nbsp;1 · Unit&nbsp;6</small></div>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="statusbar">
+      <span class="counter"><b id="cur">1</b> von <span id="total">16</span></span>
+      <span class="setbadge" id="setbadge">Set 1</span>
+    </div>
+    <div class="stage">
+      <div class="prompt-label">Deutsch → English</div>
+      <div class="prompt" id="prompt">—</div>
+      <span class="pos-tag" id="postag"></span>
+    </div>
+    <div class="answer-zone">
+      <div class="answer-row">
+        <input type="text" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="englische Übersetzung …">
+        <button class="btn-check" id="check">Prüfen</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="nav">
+      <button class="nav-btn" id="prev">‹ Zurück</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="next">Weiter ›</button>
+    </div>
+    <div class="result" id="result">
+      <div class="ring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" fill="none" stroke="#efe2cd" stroke-width="14"/>
+          <circle id="ringfill" cx="85" cy="85" r="74" fill="none" stroke="#3f8a5c" stroke-width="14" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)"/>
+        </svg>
+        <div class="pct"><b id="pctnum">0%</b><span>richtig</span></div>
+      </div>
+      <h2 id="verdict">—</h2>
+      <p class="score-line" id="scoreline"></p>
+      <p id="resultmsg"></p>
+      <div class="actions">
+        <button class="btn-again" id="retry">Dieses Set neu üben</button>
+        <button class="btn-ghost" id="nextset" style="display:none">Nächstes Set ›</button>
+        <button class="btn-ghost" id="reshuffle">Alles neu mischen ⟳</button>
+      </div>
+    </div>
+  </div>
+  <div class="footnote" id="foot"></div>
+</div>
+
+<script>
+/* =====================================================================
+   >>> VOKABELLISTE <<<   voices 1, Unit 6  (Buchseite 170 ff.)
+   Format:  ["Deutsch", "Lösung(en)", "Wortart"]
+   - Verben mit Stammformen: alle drei, durch Kommas getrennt
+     (Kommas/Leerzeichen werden bei der Prüfung normalisiert)
+   - Phrasen: Version MIT und OHNE "sth." durch "|" als gültig hinterlegt
+   ===================================================================== */
+const VOKABELN = [
+  ["auflisten", "list", "v"],
+  ["Liste", "list", "n"],
+  ["ungesund", "unhealthy", "adj"],
+  ["Gespräch", "conversation", "n"],
+  ["Bestandteil", "component", "n"],
+  ["Kohlenhydrat", "carbohydrate", "n"],
+  ["(Nahrungs-)Faser", "fibre", "n"],
+  ["Eiweiss, Protein", "protein", "n"],
+  ["Fett", "fat", "n"],
+  ["Salz", "salt", "n"],
+  ["Zusatzstoff", "additive", "n"],
+  ["Farbstoff", "colouring", "n"],
+  ["Süssstoff", "sweetener", "n"],
+  ["Aromastoff", "flavouring", "n"],
+  ["Konservierungsmittel", "preservative", "n"],
+  ["Zutat, Inhaltsstoff", "ingredient", "n"],
+  ["vorwiegend", "mostly", "adv"],
+  ["eine Menge, sehr viele", "lots of", "pron"],
+  ["Etikette", "label", "n"],
+  ["viel, viele", "a lot of", "pron"],
+  ["kein, keine", "not any", "pron"],
+  ["viel", "much", "adv"],
+  ["zu viel", "too much", "pron"],
+  ["hier: wenig; auch: klein", "little", "adj"],
+  ["zu viele", "too many", "pron"],
+  ["hier: ein paar; auch: wenige, einige", "few", "pron"],
+  ["Kreisdiagramm", "pie chart", "n"],
+  ["enthalten", "contain", "v"],
+  ["Prozent", "per cent", "n"],
+  ["(prozentualer) Anteil, Prozentsatz", "percentage", "n"],
+  ["Menge", "amount", "n"],
+  ["überraschend", "surprising", "adj"],
+  ["offensichtlich", "obvious", "adj"],
+  ["darstellen, verkörpern, vertreten", "represent", "v"],
+  ["unmöglich", "impossible", "adj"],
+  ["Verpackung", "wrapping", "n"],
+  ["Viertel", "quarter", "n"],
+  ["Fünftel", "fifth", "n"],
+  ["Sechstel", "sixth", "n"],
+  ["Zehntel", "tenth", "n"],
+  ["genug", "enough", "adv"],
+  ["etwas zu tun pflegen", "used to do|used to do sth.|used to", "v"],
+  ["Gewohnheit", "habit", "n"],
+  ["kaum", "hardly", "adv"],
+  ["kaum jemals", "hardly ever", "adv"],
+  ["normalerweise", "normally", "adv"],
+  ["nie", "never", "adv"],
+  ["manchmal", "sometimes", "adv"],
+  ["üblicherweise", "usually", "adv"],
+  ["oft, häufig", "often", "adv"],
+  ["auf der Stelle", "right away", "adv"],
+  ["unappetitlich", "disgusting", "adj"],
+  ["salzig", "savoury", "adj"],
+  ["lecker", "tasty", "adj"],
+  ["würzig", "spicy", "adj"],
+  ["fade", "tasteless", "adj"],
+  ["ähnlich", "similar", "adj"],
+  ["Bedeutung", "meaning", "n"],
+  ["unangenehm", "unpleasant", "adj"],
+  ["Geschmack, Duft, Aroma", "flavour", "n"],
+  ["angenehm", "pleasant", "adj"],
+  ["Gericht (als Mahlzeit); in Mz. auch: Geschirr", "dish", "n"],
+  ["appetitlich, ansprechend", "appealing", "adj"],
+  ["häufig, alltäglich, allgemein, gemeinsam", "common", "adj"],
+  ["etwas gemeinsam haben", "have in common|have sth. in common", "v"],
+  ["anstatt", "instead of", "prep"],
+  ["scheinen", "seem", "v"],
+  ["Reihenfolge, Abfolge", "sequence", "n"],
+  ["Thema", "topic", "n"],
+  ["Entwurf", "draft", "n"]
+];
+
+/* ---------- Einstellungen ---------- */
+const STRICT   = true;   // true = exakt (gewählt) · false = tolerant
+const SET_SIZE = 16;     // geprüfte Wörter pro Set
+const PASS_PCT = 80;     // Zulassungsgrenze in %
+
+/* =====================================================================
+   Programmlogik
+   ===================================================================== */
+let order = [];          // gemischte Reihenfolge aller Wörter
+let setsCount = 0;
+let setIndex=0, words=[], answers=[], pos=0;
+const $ = id => document.getElementById(id);
+
+function shuffleAll(){
+  order = VOKABELN.slice();
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  setsCount = Math.ceil(order.length/SET_SIZE);
+}
+
+/* Normalisierung für den Vergleich.
+   - trimmt Aussenrand
+   - vereinheitlicht Leerzeichen
+   - bei Stammform-Antworten (Kommas): Leerzeichen um Kommas egal
+   Gross/Kleinschreibung bleibt im STRICT-Modus relevant, AUSSER
+   beim ersten Buchstaben tolerieren wir nichts -> exakt wie hinterlegt. */
+function normCompare(s){
+  return s.trim().replace(/\s*,\s*/g, ',').replace(/\s+/g,' ');
+}
+function isCorrect(given, solutionField){
+  const alts = solutionField.split('|').map(x=>x.trim());
+  const g = normCompare(given);
+  if(STRICT){
+    // exakt, aber Komma-/Leerzeichen-Normalisierung erlaubt
+    return alts.some(sol => normCompare(sol) === g);
+  } else {
+    const gl = g.toLowerCase();
+    return alts.some(sol => normCompare(sol).toLowerCase() === gl);
+  }
+}
+
+function loadSet(i){
+  setIndex=i;
+  words=order.slice(i*SET_SIZE, i*SET_SIZE+SET_SIZE);
+  answers=words.map(()=>({given:"",correct:null}));
+  pos=0;
+  $('total').textContent=words.length;
+  $('setbadge').textContent = `Set ${i+1} / ${setsCount}`;
+  $('result').classList.remove('show');
+  buildDots(); render(); updateFoot();
+}
+function buildDots(){ const d=$('dots'); d.innerHTML=''; words.forEach(()=>d.appendChild(document.createElement('i'))); }
+function paintDots(){
+  [...$('dots').children].forEach((e,k)=>{
+    e.className='';
+    if(answers[k].correct===true) e.classList.add('right');
+    else if(answers[k].correct===false) e.classList.add('wrong');
+    if(k===pos) e.classList.add('cur');
+  });
+}
+const POS={n:'Substantiv',v:'Verb',adj:'Adjektiv',adv:'Adverb'};
+function displaySolution(field){ return field.split('|')[0]; } // erste Variante anzeigen
+function render(){
+  const w=words[pos];
+  $('prompt').textContent=w[0];
+  $('postag').textContent = POS[w[2]]||'';
+  $('cur').textContent=pos+1;
+  const inp=$('answer');
+  inp.value=answers[pos].given; inp.className='';
+  inp.disabled=answers[pos].correct!==null;
+  $('check').style.display=answers[pos].correct!==null?'none':'block';
+  const fb=$('feedback'); fb.className='feedback';
+  if(answers[pos].correct===true){ fb.classList.add('show','good'); fb.innerHTML='✓ Richtig!'; inp.classList.add('ok'); }
+  else if(answers[pos].correct===false){ fb.classList.add('show','bad'); fb.innerHTML='✗ Richtig wäre: <span class="sol">'+displaySolution(words[pos][1])+'</span>'; inp.classList.add('no'); }
+  else fb.innerHTML='';
+  $('bar').style.width=((pos+1)/words.length*100)+'%';
+  $('prev').disabled=pos===0;
+  $('next').textContent=pos===words.length-1?'Auswerten ✦':'Weiter ›';
+  paintDots();
+  if(!inp.disabled) inp.focus();
+}
+const PRAISE=["Stark!","Sauber!","Genau so!","Klasse!","Sitzt!","Top!","Bravo!","Perfekt!"];
+function check(){
+  if(answers[pos].correct!==null) return;
+  const given=$('answer').value;
+  if(given.trim()==="") { $('answer').focus(); return; }
+  const ok=isCorrect(given, words[pos][1]);
+  answers[pos]={given,correct:ok};
+  const fb=$('feedback'); fb.className='feedback show '+(ok?'good':'bad');
+  if(ok){ fb.innerHTML='✓ '+PRAISE[Math.floor(Math.random()*PRAISE.length)]; $('answer').classList.add('ok'); }
+  else { fb.innerHTML='✗ Richtig wäre: <span class="sol">'+displaySolution(words[pos][1])+'</span>'; $('answer').classList.add('no'); }
+  $('answer').disabled=true; $('check').style.display='none'; paintDots();
+  setTimeout(()=>{ if(pos<words.length-1){pos++;render();} else finish(); },950);
+}
+function finish(){
+  const right=answers.filter(a=>a.correct===true).length;
+  const total=words.length;
+  const pct=Math.round(right/total*100);
+  const pass=pct>=PASS_PCT;
+  $('pctnum').textContent=pct+'%';
+  const circ=465;
+  $('ringfill').setAttribute('stroke', pass?'#3f8a5c':'#e07a3f');
+  setTimeout(()=>{ $('ringfill').style.strokeDashoffset=circ*(1-pct/100); },120);
+  const v=$('verdict'), msg=$('resultmsg');
+  $('scoreline').textContent=right+' von '+total+' Wörtern richtig · Grenze: '+PASS_PCT+'%';
+  if(pass){
+    v.textContent='Zugelassen zum Test! ✓'; v.className='pass';
+    msg.textContent = pct===100
+      ? 'Perfekt — alle Wörter sitzen. Du bist bereit für den Unit-Test.'
+      : 'Du hast die '+PASS_PCT+' %-Grenze geschafft und bist zum Vokabeltest der Unit zugelassen. Schön gearbeitet!';
+  } else {
+    v.textContent='Noch nicht ganz'; v.className='fail';
+    const fehlen=Math.ceil(total*PASS_PCT/100)-right;
+    msg.textContent='Dir fehlen noch '+fehlen+' richtige Wörter bis zur Zulassung. Schau dir die rot markierten Wörter nochmals an und übe das Set gleich nochmal — beim zweiten Durchgang sitzt vieles schon viel besser.';
+  }
+  $('nextset').style.display=(pass && setIndex<setsCount-1)?'inline-block':'none';
+  $('result').classList.add('show');
+}
+function updateFoot(){
+  $('foot').innerHTML=VOKABELN.length+' Wörter · '+setsCount+' Sets à max. '+SET_SIZE+' · Modus: '+(STRICT?'exakt':'tolerant')+' · Zulassung ab '+PASS_PCT+'% · Reihenfolge bei jedem Durchlauf neu gemischt';
+}
+$('check').addEventListener('click',check);
+$('answer').addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+$('prev').addEventListener('click',function(){ if(pos>0){pos--;render();} });
+$('next').addEventListener('click',function(){ if(pos<words.length-1){pos++;render();} else finish(); });
+$('retry').addEventListener('click',function(){ loadSet(setIndex); });
+$('nextset').addEventListener('click',function(){ loadSet(setIndex+1); });
+$('reshuffle').addEventListener('click',function(){ shuffleAll(); loadSet(0); });
+
+shuffleAll();
+loadSet(0);
+</script>
+</body>
+</html>
